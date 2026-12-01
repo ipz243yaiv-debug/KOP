@@ -11,28 +11,20 @@ import ToggleWidget from '../components/widgets/ToggleWidget.jsx';
 function DashboardLayout() {
   const filters = useDashboardStore((state) => state.filters);
   const debouncedFilters = useDebounce(filters, 400);
-  const { data: pokemons, loading: isLoading, error, failedCount, retry: onRetry } = usePokemonData(debouncedFilters);
-  const generation = debouncedFilters.generation;
+  usePokemonData(debouncedFilters.generation);
   return (
     <>
       <PokemonFilters />
-      <KpiSection pokemons={pokemons} isLoading={isLoading} error={error} />
+      <KpiSection />
 
       <section className="widget-grid" aria-label="Віджети">
         <CounterWidget />
         <ToggleWidget />
       </section>
 
-      <PokemonChartWidget pokemons={pokemons} isLoading={isLoading} error={error} />
+      <PokemonChartWidget />
 
-      <PokemonTable
-        pokemons={pokemons}
-        isLoading={isLoading}
-        error={error}
-        failedCount={failedCount}
-        onRetry={onRetry}
-        generation={generation}
-      />
+      <PokemonTable />
     </>
   );
 }

@@ -1,11 +1,13 @@
 import { Link, useNavigate } from 'react-router';
+import useDashboardData from '../../hooks/useDashboardData.js';
 import FavoriteButton from '../favorites/FavoriteButton.jsx';
 import EmptyState from '../common/EmptyState.jsx';
 import ErrorMessage from '../common/ErrorMessage.jsx';
 import Loader from '../common/Loader.jsx';
 import './PokemonTable.css';
 
-function PokemonTable({ pokemons, isLoading, error, failedCount, onRetry, generation }) {
+function PokemonTable() {
+  const { data: pokemons, loading: isLoading, error, failedCount, retry: onRetry, generation } = useDashboardData();
   const navigate = useNavigate();
 
   return (

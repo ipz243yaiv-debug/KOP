@@ -1,6 +1,8 @@
 import KpiCard from './KpiCard.jsx';
+import useDashboardData from '../../hooks/useDashboardData.js';
 
-function KpiSection({ pokemons, isLoading, error }) {
+function KpiSection() {
+  const { data: pokemons, loading: isLoading, error } = useDashboardData();
   const averageStats = pokemons.length
     ? Math.round(pokemons.reduce(
         (total, pokemon) => total + pokemon.hp + pokemon.attack + pokemon.defense,

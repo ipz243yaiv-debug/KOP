@@ -49,7 +49,7 @@ function PokemonFilters() {
       </div>
       <label className="favorites-filter">
         <input type="checkbox" checked={filters.onlyFavorites} onChange={(event) => setFilter('onlyFavorites', event.target.checked)} />
-        Лише обрані ({favoritesCount})
+        Лише обрані у вибраному поколінні (усього обраних: {favoritesCount})
       </label>
     </form>
   );

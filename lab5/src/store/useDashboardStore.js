@@ -38,7 +38,7 @@ const useDashboardStore = create((set) => ({
   addPokemon: (pokemon) => set((state) => ({ pokemons: [...state.pokemons, pokemon] })),
   finishLoading: (failedCount) => set({ loading: false, failedCount }),
   failLoading: (error) => set({ loading: false, error }),
-  retryLoading: () => set((state) => ({ reloadCount: state.reloadCount + 1 })),
+  retryLoading: () => set((state) => ({ reloadCount: state.reloadCount + 1, loadedGeneration: null })),
 }));
 
 export default useDashboardStore;
