@@ -1,0 +1,16 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--size-16);
+  margin-bottom: var(--size-14);
+}
+
+.generation-value {
+  min-width: var(--size-74);
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: var(--size-21);
+  font-weight: var(--weight-heavy);
+  text-align: center;
+}
+
