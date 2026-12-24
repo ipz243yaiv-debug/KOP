@@ -1,10 +1,10 @@
+import Card from '../ui/atoms/Card.jsx';
 import { Link, useParams } from 'react-router';
 import usePokemonDetails from '../hooks/usePokemonDetails.js';
 import Loader from '../components/common/Loader.jsx';
 import ErrorMessage from '../components/common/ErrorMessage.jsx';
 import FavoriteButton from '../components/favorites/FavoriteButton.jsx';
 import './PokemonDetailsPage.css';
-import Card from '../ui/atoms/Card.jsx';
 
 function PokemonDetailsPage() {
   const { id } = useParams();

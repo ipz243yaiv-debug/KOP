@@ -1,7 +1,7 @@
-import useDashboardStore from '../../store/useDashboardStore.js';
-import './ToggleWidget.css';
 import Card from '../../ui/atoms/Card.jsx';
 import Switch from '../../ui/atoms/Switch.jsx';
+import useDashboardStore from '../../store/useDashboardStore.js';
+import './ToggleWidget.css';
 
 function ToggleWidget() {
     const isDarkTheme = useDashboardStore((state) => state.isDarkTheme);

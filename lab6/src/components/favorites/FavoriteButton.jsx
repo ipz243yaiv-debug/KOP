@@ -1,6 +1,6 @@
+import Button from '../../ui/atoms/Button.jsx';
 import useDashboardStore from '../../store/useDashboardStore.js';
 import './FavoriteButton.css';
-import Button from '../../ui/atoms/Button.jsx';
 
 function FavoriteButton({ id, name }) {
   const isFavorite = useDashboardStore((state) => state.favorites.includes(id));

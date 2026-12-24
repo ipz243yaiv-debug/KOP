@@ -1,11 +1,12 @@
-.back-link { display: inline-block; margin-bottom: var(--size-18); color: var(--accent); font-weight: var(--weight-semibold); }
-.details-card { padding: var(--size-24); margin-bottom: var(--size-18); }
-.details-heading { display: flex; align-items: center; gap: var(--size-20); margin-bottom: var(--size-24); }
-.details-heading img { width: var(--size-120); height: var(--size-120); object-fit: contain; }
-.details-name { font-size: var(--size-28); text-transform: capitalize; margin-bottom: var(--size-8); }
-.details-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--size-170), 1fr)); gap: var(--size-16); }
-.details-list dt { color: var(--secondary-text); font-size: var(--size-13); }
-.details-list dd { margin: var(--size-5) 0 0; font-weight: var(--weight-semibold); }
-.details-stats { display: grid; gap: var(--size-8); max-width: var(--size-360); padding: 0; list-style: none; }
-.details-stats li { display: flex; justify-content: space-between; gap: var(--size-20); }
-.details-theme { max-width: var(--size-380); margin-top: var(--size-18); }
+.back-link { display: inline-block; margin-bottom: var(--space-lg); color: var(--primary); font-weight: var(--weight-semibold); }
+.details-card { padding: var(--space-xl); margin-bottom: var(--space-lg); }
+.details-heading { display: flex; align-items: center; gap: var(--space-xl); margin-bottom: var(--space-xl); }
+.details-heading img { width: var(--image-size); height: var(--image-size); object-fit: contain; }
+.details-name { font-size: var(--font-title); text-transform: capitalize; margin-bottom: var(--space-sm); }
+.details-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--column-width), 1fr)); gap: var(--space-lg); }
+.details-list dt { color: var(--muted); font-size: var(--font-body); }
+.details-list dd { margin: var(--space-xs) 0 0; font-weight: var(--weight-semibold); }
+.details-stats { display: grid; gap: var(--space-sm); max-width: var(--stats-width); padding: 0; list-style: none; }
+.details-stats li { display: flex; justify-content: space-between; gap: var(--space-xl); }
+
+.details-theme { max-width: var(--stats-width); margin-top: var(--space-lg); }

@@ -6,8 +6,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--size-16);
-    padding: var(--size-21) var(--size-23) var(--size-17);
+    gap: var(--space-lg);
+    padding: var(--space-xl) var(--space-xl) var(--space-lg);
 }
 
 .list-heading h2 {
@@ -15,23 +15,23 @@
 }
 
 .pokemon-id {
-    margin-right: var(--size-12);
-    color: var(--subtle-text);
-    font-size: var(--size-11);
+    margin-right: var(--space-md);
+    color: var(--muted);
+    font-size: var(--font-small);
 }
 
 .empty-state {
-    padding: var(--size-24);
+    padding: var(--space-xl);
     color: var(--muted);
-    font-size: var(--size-13);
+    font-size: var(--font-body);
     text-align: center;
 }
 
 @media (max-width: 420px) {
     .list-heading {
         align-items: flex-start;
-        padding-right: var(--size-16);
-        padding-left: var(--size-16);
+        padding-right: var(--space-lg);
+        padding-left: var(--space-lg);
     }
 
 }

@@ -1,16 +1,43 @@
+import FilterPanel from '../../ui/organisms/FilterPanel.jsx';
+import Checkbox from '../../ui/atoms/Checkbox.jsx';
 import useDashboardStore from '../../store/useDashboardStore.js';
 import './PokemonFilters.css';
-import FilterPanel from '../../ui/organisms/FilterPanel.jsx';
-import FormField from '../../ui/molecules/FormField.jsx';
-import Button from '../../ui/atoms/Button.jsx';
-import Input from '../../ui/atoms/Input.jsx';
-import Checkbox from '../../ui/atoms/Checkbox.jsx';
-import Select from '../../ui/atoms/Select.jsx';
 
 const pokemonTypes = [
   'normal', 'fire', 'water', 'electric', 'grass', 'ice', 'fighting',
   'poison', 'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost',
   'dragon', 'dark', 'steel', 'fairy',
+];
+
+const fields = [
+  { name: 'search', label: 'Пошук за назвою', type: 'search', placeholder: 'Наприклад, pikachu' },
+  {
+    name: 'type',
+    label: 'Тип',
+    options: [
+      { value: '', label: 'Усі типи' },
+      ...pokemonTypes.map((type) => ({ value: type, label: type })),
+    ],
+  },
+  {
+    name: 'sortBy',
+    label: 'Сортування',
+    options: [
+      { value: 'name-asc', label: 'За ім’ям: А–Я' },
+      { value: 'name-desc', label: 'За ім’ям: Я–А' },
+      { value: 'attack-desc', label: 'За атакою: спадання' },
+      { value: 'attack-asc', label: 'За атакою: зростання' },
+    ],
+  },
+  {
+    name: 'limit',
+    label: 'Кількість результатів',
+    options: [
+      { value: 'all', label: 'Усі' },
+      { value: '20', label: '20' },
+      { value: '50', label: '50' },
+    ],
+  },
 ];
 
 function PokemonFilters() {
@@ -20,31 +47,14 @@ function PokemonFilters() {
   const favoritesCount = useDashboardStore((state) => state.favorites.length);
 
   return (
-    <FilterPanel title="Пошук і фільтри" eyebrow="Керування вибіркою" onSubmit={(event) => event.preventDefault()} actions={<Button size="small" onClick={resetFilters}>Скинути фільтри</Button>}>
-      <div className="filters-fields">
-        <FormField className="search-field" label="Пошук за назвою">
-          <Input type="search" value={filters.search} onChange={(event) => setFilter('search', event.target.value)} placeholder="Наприклад, pikachu" />
-        </FormField>
-        <FormField label="Тип">
-          <Select value={filters.type} onChange={(event) => setFilter('type', event.target.value)}>
-            <option value="">Усі типи</option>
-            {pokemonTypes.map((type) => <option key={type} value={type}>{type}</option>)}
-          </Select>
-        </FormField>
-        <FormField label="Сортування">
-          <Select value={filters.sortBy} onChange={(event) => setFilter('sortBy', event.target.value)}>
-            <option value="name-asc">За ім’ям: А–Я</option>
-            <option value="name-desc">За ім’ям: Я–А</option>
-            <option value="attack-desc">За атакою: спадання</option>
-            <option value="attack-asc">За атакою: зростання</option>
-          </Select>
-        </FormField>
-        <FormField label="Кількість результатів">
-          <Select value={filters.limit} onChange={(event) => setFilter('limit', event.target.value)}>
-            <option value="all">Усі</option><option value="20">20</option><option value="50">50</option>
-          </Select>
-        </FormField>
-      </div>
+    <FilterPanel
+      title="Пошук і фільтри"
+      eyebrow="Керування вибіркою"
+      fields={fields}
+      values={filters}
+      onChange={setFilter}
+      onReset={resetFilters}
+    >
       <label className="favorites-filter">
         <Checkbox checked={filters.onlyFavorites} onChange={(event) => setFilter('onlyFavorites', event.target.checked)} />
         Лише обрані у вибраному поколінні (усього обраних: {favoritesCount})

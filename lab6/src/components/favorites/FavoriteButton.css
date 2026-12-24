@@ -1,3 +1,3 @@
-.favorite-button { display: inline-flex; align-items: center; gap: var(--size-5); padding: var(--size-6) var(--size-9); border: var(--size-1) solid var(--border); border-radius: var(--size-8); color: var(--secondary-text); background: var(--surface); white-space: nowrap; font-size: var(--size-13); }
-.favorite-button span:first-child { font-size: var(--size-20); line-height: var(--line-height-tight); }
-.favorite-button:hover, .favorite-button.is-favorite { color: var(--accent); border-color: var(--accent); }
+.favorite-button { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-sm) var(--space-sm); border: var(--border-width) solid var(--border); border-radius: var(--radius-control); color: var(--muted); background: var(--surface); white-space: nowrap; font-size: var(--font-body); }
+.favorite-button span:first-child { font-size: var(--font-heading); line-height: var(--line-height-tight); }
+.favorite-button:hover, .favorite-button.is-favorite { color: var(--primary); border-color: var(--primary); }

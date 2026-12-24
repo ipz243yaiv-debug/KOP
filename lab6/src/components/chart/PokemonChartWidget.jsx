@@ -1,11 +1,10 @@
+import Card from '../../ui/atoms/Card.jsx';
+import FormField from '../../ui/molecules/FormField.jsx';
 import { useMemo } from 'react';
 import useDashboardStore from '../../store/useDashboardStore.js';
 import useDashboardData from '../../hooks/useDashboardData.js';
 import PokemonChart from './PokemonChart.jsx';
 import './PokemonChart.css';
-import Card from '../../ui/atoms/Card.jsx';
-import Select from '../../ui/atoms/Select.jsx';
-import FormField from '../../ui/molecules/FormField.jsx';
 
 function PokemonChartWidget() {
   const { data: pokemons, loading: isLoading, error } = useDashboardData();
@@ -25,12 +24,15 @@ function PokemonChartWidget() {
     <Card className="chart-widget" aria-label="Розподіл покемонів за типами">
       <div className="chart-heading">
         <div><h2>Покемони за основним типом</h2><p>Дані відповідають поточній таблиці.</p></div>
-        <FormField label="Тип графіка">
-          <Select value={chartType} onChange={(event) => setChartType(event.target.value)}>
-            <option value="bar">Стовпчиковий</option>
-            <option value="pie">Круговий</option>
-          </Select>
-        </FormField>
+        <FormField
+          label="Тип графіка"
+          value={chartType}
+          onChange={(event) => setChartType(event.target.value)}
+          options={[
+            { value: 'bar', label: 'Стовпчиковий' },
+            { value: 'pie', label: 'Круговий' },
+          ]}
+        />
       </div>
       {isLoading && <p>Дані оновлюються під час завантаження.</p>}
       {error ? <p>Графік недоступний через помилку завантаження.</p> : <PokemonChart data={chartData} type={chartType} />}
