@@ -1,6 +1,18 @@
 import Table from './Table.jsx';
 
-export default { title: 'UI/organisms/Table', component: Table, render: (args) => (<Table {...args}><thead><tr><th>Назва</th><th>Кількість</th></tr></thead><tbody><tr><td>Приклад</td><td>5</td></tr></tbody></Table>) };
+export default { title: 'UI/organisms/Table', component: Table };
 
-export const Default = {};
-export const Compact = { args: { variant: 'compact' } };
+export const Default = {
+  args: {
+    columns: [
+      { key: 'name', label: 'Назва' },
+      { key: 'count', label: 'Кількість' },
+    ],
+    rows: [
+      { id: 1, name: 'Книги', count: 5 },
+      { id: 2, name: 'Журнали', count: 3 },
+    ],
+  },
+};
+
+export const Compact = { args: { ...Default.args, variant: 'compact' } };

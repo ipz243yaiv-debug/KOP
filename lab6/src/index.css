@@ -3,13 +3,13 @@
 :root {
   font-family: var(--font-base);
   color: var(--text);
-  background: var(--page-background);
+  background: var(--surface);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-normal);
 
 }
 
@@ -18,7 +18,7 @@
 }
 
 body {
-  min-width: var(--size-320);
+  min-width: var(--page-min-width);
   min-height: 100vh;
   margin: 0;
 }
@@ -27,12 +27,7 @@ body {
   min-height: 100vh;
   background: var(--page-background);
   color: var(--text);
-  transition: background-color 180ms ease, color 180ms ease;
-}
-
-.app-shell.theme-dark {
-  color-scheme: dark;
-
+  transition: background-color var(--theme-transition) ease, color var(--theme-transition) ease;
 }
 
 button,
@@ -57,27 +52,27 @@ h2 {
 
 h2 {
   margin-bottom: 0;
-  font-size: var(--size-17);
-  letter-spacing: calc(-1 * var(--size-0-3));
+  font-size: var(--font-heading);
+  letter-spacing: var(--tracking-tight);
 }
 
 .eyebrow {
-  margin-bottom: var(--size-5);
+  margin-bottom: var(--space-xs);
   color: var(--muted);
-  font-size: var(--size-11);
+  font-size: var(--font-small);
   font-weight: var(--weight-bold);
-  letter-spacing: var(--size-1-1);
+  letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
 }
 
 .widget-card {
   display: flex;
-  min-height: var(--size-210);
+  min-height: var(--widget-height);
   flex-direction: column;
   align-items: flex-start;
-  padding: var(--size-22) var(--size-23);
+  padding: var(--space-xl);
 }
 
 .widget-card h2 {
-  margin-bottom: var(--size-18);
+  margin-bottom: var(--space-lg);
 }

@@ -1,14 +1,16 @@
-.chart-widget { padding: var(--size-22) var(--size-23); margin-bottom: var(--size-18); }
-.chart-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--size-16); margin-bottom: var(--size-12); }
-.chart-heading p, .chart-note { margin: var(--size-6) 0 0; color: var(--secondary-text); font-size: var(--size-13); }
-.chart-heading .form-field { min-width: var(--size-160); }
-.chart-area { width: 100%; min-width: 0; }
-.chart-legend { display: flex; flex-wrap: wrap; gap: var(--size-8) var(--size-16); margin: 0; padding: 0; list-style: none; color: var(--secondary-text); font-size: var(--size-13); }
-.chart-legend li { display: flex; align-items: center; gap: var(--size-6); }
-.chart-legend span { width: var(--size-10); height: var(--size-10); border-radius: 50%; }
+.chart-widget { padding: var(--space-xl); margin-bottom: var(--space-lg); }
+.chart-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-lg); margin-bottom: var(--space-md); }
+.chart-heading p, .chart-note { margin: var(--space-sm) 0 0; color: var(--muted); font-size: var(--font-body); }
+.chart-heading .form-field { min-width: var(--column-width); }
 @media (max-width: 500px) { .chart-heading { flex-direction: column; } .chart-heading .form-field { width: 100%; } }
 
-.chart-canvas { width: 100%; height: var(--size-320); }
+.chart-area { width: 100%; min-width: 0; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: var(--font-body); }
+.chart-legend li { display: flex; align-items: center; gap: var(--space-sm); }
+.chart-legend span { width: var(--legend-dot); height: var(--legend-dot); border-radius: 50%; }
+.chart-canvas { width: 100%; height: var(--chart-height); }
+.recharts-cartesian-axis-tick { font-size: var(--font-small); }
+.recharts-default-tooltip { background: var(--surface) !important; border-color: var(--border) !important; color: var(--text) !important; }
 .chart-color-1 { background: var(--chart-1); }
 .chart-color-2 { background: var(--chart-2); }
 .chart-color-3 { background: var(--chart-3); }
@@ -17,6 +19,3 @@
 .chart-color-6 { background: var(--chart-6); }
 .chart-color-7 { background: var(--chart-7); }
 .chart-color-8 { background: var(--chart-8); }
-
-.recharts-cartesian-axis-tick { font-size: var(--font-small); }
-.recharts-default-tooltip { background: var(--surface) !important; border-color: var(--border) !important; color: var(--text) !important; }

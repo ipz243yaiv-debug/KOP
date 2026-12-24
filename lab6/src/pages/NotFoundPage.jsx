@@ -1,7 +1,7 @@
+import Card from '../ui/atoms/Card.jsx';
 import { Link } from 'react-router';
 import ToggleWidget from '../components/widgets/ToggleWidget.jsx';
 import './PokemonDetailsPage.css';
-import Card from '../ui/atoms/Card.jsx';
 
 function NotFoundPage() {
   return (

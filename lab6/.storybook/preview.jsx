@@ -1,5 +1,5 @@
 import '../src/index.css';
-import '../src/ui/atoms/ui.css';
+import '../src/ui/ui.css';
 import './preview.css';
 
 export const tags = ['autodocs'];

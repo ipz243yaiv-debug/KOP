@@ -1,0 +1,5 @@
+.filters-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--filter-width)), 1fr));
+  gap: var(--space-lg);
+}

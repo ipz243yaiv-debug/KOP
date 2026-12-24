@@ -1,24 +1,24 @@
 .theme-display {
   display: flex;
   align-items: baseline;
-  gap: var(--size-12);
-  margin: calc(-1 * var(--size-2)) 0 var(--size-14);
+  gap: var(--space-md);
+  margin: 0 0 var(--space-lg);
 }
 
 .theme-name {
   font-family: var(--font-base);
-  font-size: var(--size-21);
-  font-weight: var(--weight-heavy);
+  font-size: var(--font-heading);
+  font-weight: var(--weight-bold);
 }
 
 .theme-label {
   color: var(--muted);
-  font-size: var(--size-12);
+  font-size: var(--font-small);
 }
 
 .toggle-button.active .toggle-button.active .hint {
   margin: auto 0 0;
-  padding-top: var(--size-12);
-  color: var(--subtle-text);
-  font-size: var(--size-11);
+  padding-top: var(--space-md);
+  color: var(--muted);
+  font-size: var(--font-small);
 }

@@ -1,4 +1,4 @@
-import './ui.css';
+import '../ui.css';
 
 function Button({ children, variant = 'secondary',
                   size = 'medium', className = '',

@@ -1,7 +1,7 @@
-import useDashboardStore from '../../store/useDashboardStore.js';
-import './CounterWidget.css';
 import Card from '../../ui/atoms/Card.jsx';
 import Button from '../../ui/atoms/Button.jsx';
+import useDashboardStore from '../../store/useDashboardStore.js';
+import './CounterWidget.css';
 
 function CounterWidget() {
   const generation = useDashboardStore((state) => state.filters.generation);
